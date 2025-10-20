@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Baguio Tourist and Food Spots</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="p-4">
+
+    <!-- HTML Structure Block -->
+    <h1 class="text-4xl font-extrabold text-gray-800 text-center mt-6 mb-4"> 
+        Tourist Spots in Baguio City
+    </h1>
+
+    <div class="slider-wrapper">
+        
+        <figure id="carouselFigure">
+            
+            <!-- Slide 1: Burnham Park -->
+            <div class="slide">
+                <h1>Burnham Park</h1>
+                <!-- Placeholder URL, replace with your 'BurnHarm Park.jpg' -->
+                <img src="BurnHarm Park.jpg" alt="Burnham Park" >
+            </div>
+            
+            <!-- Slide 2: Botanical Garden -->
+            <div class="slide">
+                <h1>Botanical Garden</h1>
+                <!-- Placeholder URL, replace with your 'Botanical Garden.jpg' -->
+                <img src="Botanical Garden.jpg" alt="Botanical Garden" >
+            </div>
+            
+            <!-- Slide 3: Good Shepherd -->
+            <div class="slide">
+                <h1>Good Shepherd</h1>
+                <!-- Placeholder URL, replace with your 'Good Shepherd.jpg' -->
+                <img src="Good Shepherd.jpg" alt="Good Shepherd" >
+            </div>
+            
+            <!-- Slide 4: Mirador Hill (Fixed typo: removed extra quote) -->
+            <div class="slide">
+                <h1>Mirador Hill</h1>
+                <!-- Placeholder URL, replace with your 'Mirador Hill.jpg' -->
+                <img src="Mirador Hill.jpg" alt="Mirador Hill" >
+            </div>
+            
+            <!-- Slide 5: Diplomat Hotel -->
+            <div class="slide">
+                <h1>Diplomat Hotel</h1>
+                <!-- Placeholder URL, replace with your 'Diplomat Hotel.jpg' -->
+                <img src="Diplomat Hotel.jpg" alt="Diplomat Hotel" >
+            </div>
+            
+            <!-- Slide 6: SM Baguio -->
+            <div class="slide">
+                <h1>SM Baguio</h1>
+                <!-- Placeholder URL, replace with your 'SM Baguio.jpg' -->
+                <img src="SM Baguio.jpg" alt="SM Baguio" >
+            </div>
+            
+        </figure>
+
+        <!-- Left/Previous Button -->
+        <button id="prevBtn" class="nav-btn">
+            &lt;
+        </button>
+
+        <!-- Right/Next Button -->
+        <button id="nextBtn" class="nav-btn">
+            &gt;
+        </button>
+
+        
+
+
+    </div>
+
+    <script>
+        const figure = document.getElementById('carouselFigure');
+        const slides = figure.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        
+        // FIX: Calculate the percentage of the figure width that represents ONE slide.
+        // Since the figure is 600% wide and there are 6 slides, one slide is 16.666% of the figure's total width.
+        const slideShiftPercentage = 100 / totalSlides;
+
+        /**
+         * Updates the carousel position using CSS transform.
+         */
+        function updateCarousel() {
+            // FIX APPLIED HERE: We use the calculated slideShiftPercentage instead of 100.
+            const offset = -currentIndex * slideShiftPercentage; 
+            figure.style.transform = `translateX(${offset}%)`;
+        }
+
+        /**
+         * Moves the carousel to the next or previous slide, with looping.
+         * @param {number} step - The direction to move (1 for next, -1 for previous).
+         */
+        function moveSlide(step) {
+            let newIndex = currentIndex + step;
+
+            // Handle Looping (from last to first, or first to last)
+            if (newIndex >= totalSlides) {
+                newIndex = 0; 
+            } else if (newIndex < 0) {
+                newIndex = totalSlides - 1; 
+            }
+            
+            currentIndex = newIndex;
+            updateCarousel();
+        }
+
+        // --- Event Listeners ---
+
+        // Listener for the Previous button
+        prevBtn.addEventListener('click', () => {
+            moveSlide(-1);
+        });
+
+        // Listener for the Next button
+        nextBtn.addEventListener('click', () => {
+            moveSlide(1);
+        });
+
+        // Initialize: Ensure the carousel starts at the first slide
+        updateCarousel();
+    </script>
+</body>
+</html>
